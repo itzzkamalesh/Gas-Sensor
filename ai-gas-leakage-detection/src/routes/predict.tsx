@@ -121,6 +121,68 @@ function Predict() {
             </div>
           </CardContent>
         </Card>
+        <Card className="lg:col-span-5 border-border/60">
+  <CardHeader>
+    <CardTitle>🤖 AI Recommendation</CardTitle>
+  </CardHeader>
+
+  <CardContent>
+
+    {risk === "safe" && (
+      <>
+        <h3 className="font-bold text-green-600">Environment is Safe</h3>
+
+        <p className="mt-2">
+          Gas concentration is within the normal range.
+        </p>
+
+        <ul className="list-disc ml-5 mt-3">
+          <li>Continue monitoring.</li>
+          <li>No immediate action required.</li>
+          <li>Inspect the sensor periodically.</li>
+        </ul>
+      </>
+    )}
+
+    {risk === "warning" && (
+      <>
+        <h3 className="font-bold text-yellow-600">
+          Possible Gas Leakage
+        </h3>
+
+        <p className="mt-2">
+          Gas concentration is increasing.
+        </p>
+
+        <ul className="list-disc ml-5 mt-3">
+          <li>Check gas pipes.</li>
+          <li>Open windows.</li>
+          <li>Monitor the sensor continuously.</li>
+        </ul>
+      </>
+    )}
+
+    {risk === "danger" && (
+      <>
+        <h3 className="font-bold text-red-600">
+          Dangerous Gas Level
+        </h3>
+
+        <p className="mt-2">
+          Immediate action is required.
+        </p>
+
+        <ul className="list-disc ml-5 mt-3">
+          <li>Evacuate immediately.</li>
+          <li>Turn OFF the gas supply.</li>
+          <li>Do NOT switch ON electrical devices.</li>
+          <li>Call emergency services.</li>
+        </ul>
+      </>
+    )}
+
+  </CardContent>
+</Card>
       </div>
     </AppLayout>
   );
